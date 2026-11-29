@@ -66,31 +66,27 @@ def get_dashboard_stats() -> dict:
     return _mock_stats()
 
 
-def compare_variants(ref_sequence: str, var_sequence: str) -> dict:
+def compare_variants(ref_sequence: str, var_sequence: str,
+                     include_predictions: bool = False) -> dict:
     """
     Positional variant comparison.
-    Always computed locally — no backend call needed.
+    demo : always local diff only (no DNABERT-2 prediction compare)
+    live : calls POST /api/v1/variants/compare with include_predictions flag
     """
-    diffs = []
-    min_len = min(len(ref_sequence), len(var_sequence))
-    for i in range(min_len):
-        if ref_sequence[i] != var_sequence[i]:
-            diffs.append({
-                "position":  i + 1,
-                "reference": ref_sequence[i],
-                "variant":   var_sequence[i],
-            })
-    return {
-        "status":            "complete",
-        "total_differences": len(diffs),
-        "length_ref":        len(ref_sequence),
-        "length_var":        len(var_sequence),
-        "differences":       diffs[:200],
-        "prediction_ref":    NOT_CONNECTED,
-        "prediction_var":    NOT_CONNECTED,
-        "prediction_changed": None,
-        "note": "Positional difference analysis only.",
-    }
+    if APP_MODE == "live":
+        return _live_compare_variants(ref_sequence, var_sequence, include_predictions)
+    return _local_compare_variants(ref_sequence, var_sequence)
+
+
+def get_explainability_result(sequence_id: str, sequence: str) -> dict:
+    """
+    Attention-based token importance from DNABERT-2.
+    demo : returns unavailable stub
+    live : POST /api/v1/explainability
+    """
+    if APP_MODE == "live":
+        return _live_explainability(sequence_id, sequence)
+    return _mock_explainability()
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -111,6 +107,7 @@ def _live_analyze(record) -> dict:
         return {
             "status":           data.get("status", "success"),
             "sequence_id":      data.get("sequence_id", record.sequence_id),
+            "analysis_id":      data.get("analysis_id"),          # for Reports page
             "gene_family":      data.get("gene_family",  {"prediction": NOT_CONNECTED, "confidence": None, "top_classes": [], "note": ""}),
             "amr":              data.get("amr",           {"prediction": NOT_CONNECTED, "confidence": None, "status": "unknown", "note": ""}),
             "similarity":       data.get("similarity",    {"results": [], "note": ""}),
@@ -138,6 +135,94 @@ def _live_similarity(sequence: str) -> dict:
         }
     except Exception as exc:
         return {"status": "error", "results": [], "note": str(exc)}
+
+
+def _live_compare_variants(ref_sequence: str, var_sequence: str,
+                           include_predictions: bool = False) -> dict:
+    """Call POST /api/v1/variants/compare on the FastAPI backend."""
+    try:
+        import requests
+        resp = requests.post(
+            f"{BACKEND_URL}/api/v1/variants/compare",
+            json={
+                "reference_sequence": ref_sequence,
+                "mutated_sequence": var_sequence,
+                "include_predictions": include_predictions,
+            },
+            timeout=120,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return {
+            "status":             data.get("status", "complete"),
+            "total_differences":  data.get("total_differences", 0),
+            "length_ref":         data.get("length_ref", len(ref_sequence)),
+            "length_var":         data.get("length_var", len(var_sequence)),
+            "differences":        data.get("differences", []),
+            "prediction_ref":     data.get("prediction_ref", NOT_CONNECTED),
+            "prediction_var":     data.get("prediction_var", NOT_CONNECTED),
+            "prediction_changed": data.get("prediction_changed"),
+            "prediction_comparison": data.get("prediction_comparison"),
+            "note":               data.get("note", ""),
+        }
+    except Exception as exc:
+        # Fall back to local diff on backend error
+        result = _local_compare_variants(ref_sequence, var_sequence)
+        result["note"] = f"Backend error — local diff only. ({exc})"
+        return result
+
+
+def _local_compare_variants(ref_sequence: str, var_sequence: str) -> dict:
+    """Pure-Python positional diff — always available, no backend needed."""
+    diffs = []
+    min_len = min(len(ref_sequence), len(var_sequence))
+    for i in range(min_len):
+        if ref_sequence[i] != var_sequence[i]:
+            diffs.append({
+                "position":  i + 1,
+                "reference": ref_sequence[i],
+                "variant":   var_sequence[i],
+            })
+    return {
+        "status":            "complete",
+        "total_differences": len(diffs),
+        "length_ref":        len(ref_sequence),
+        "length_var":        len(var_sequence),
+        "differences":       diffs[:200],
+        "prediction_ref":    NOT_CONNECTED,
+        "prediction_var":    NOT_CONNECTED,
+        "prediction_changed": None,
+        "prediction_comparison": None,
+        "note": "Positional difference analysis only.",
+    }
+
+
+def _live_explainability(sequence_id: str, sequence: str) -> dict:
+    """Call POST /api/v1/explainability on the FastAPI backend."""
+    try:
+        import requests
+        resp = requests.post(
+            f"{BACKEND_URL}/api/v1/explainability",
+            json={"sequence_id": sequence_id, "sequence": sequence},
+            timeout=120,
+        )
+        resp.raise_for_status()
+        return resp.json()
+    except Exception as exc:
+        return _mock_explainability(str(exc))
+
+
+def _mock_explainability(error_msg: str = "") -> dict:
+    return {
+        "method": "not_available",
+        "status": "model_not_loaded",
+        "sequence_id": "",
+        "sequence_length": 0,
+        "tokens": [],
+        "importance_scores": [],
+        "token_details": [],
+        "note": f"Explainability requires live mode + DNABERT-2. {error_msg}".strip(),
+    }
 
 
 def _live_stats() -> dict:

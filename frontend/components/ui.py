@@ -33,6 +33,7 @@ def render_sidebar() -> str:
             "🔬  Sequence Analysis": "Sequence Analysis",
             "🔎  Similarity Search": "Similarity Search",
             "🧪  Variant Comparison": "Variant Comparison",
+            "🧠  Explainability": "Explainability",
             "📄  Reports": "Reports",
             "ℹ️  About": "About",
         }

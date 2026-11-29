@@ -34,16 +34,12 @@ def render() -> None:
     with st.container(border=True):
         render_similarity_table(results, note=note)
 
-    # Placeholder chart
+    # Similarity chart
     st.markdown("---")
     st.markdown("### Similarity Score Chart")
     _render_similarity_chart(results)
 
     st.markdown("---")
-    st.info(
-        "ℹ️ FAISS similarity search will be integrated in **Month 2** "
-        "after DNABERT-2 embeddings are generated and the reference index is built."
-    )
     st.caption(
         "⚠️ A similarity score represents numerical closeness in embedding space. "
         "It does not automatically imply biological equivalence or identical function."

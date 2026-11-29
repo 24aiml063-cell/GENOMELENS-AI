@@ -27,6 +27,7 @@ def run_full_analysis(sequence_id: str, sequence: str, db=None) -> dict:
         return {
             "status": "error",
             "sequence_id": sequence_id,
+            "analysis_id": None,
             "error": record.error_message,
             "gene_family": {"prediction": "NOT CONNECTED", "confidence": None, "top_classes": [], "note": ""},
             "amr":         {"prediction": "NOT CONNECTED", "confidence": None, "status": "unknown", "note": ""},
@@ -80,6 +81,7 @@ def run_full_analysis(sequence_id: str, sequence: str, db=None) -> dict:
     return {
         "status": "success",
         "sequence_id": sequence_id,
+        "analysis_id": analysis_id,
         "gene_family": gene_result,
         "amr":         amr_result,
         "similarity":  {"results": similarity_results, "note": similarity_note},

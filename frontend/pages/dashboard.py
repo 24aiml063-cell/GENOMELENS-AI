@@ -42,8 +42,9 @@ def render() -> None:
     stats = get_dashboard_stats()
     st.markdown("### Overview")
 
-    # Show demo badge when in demo mode
-    st.caption("⚠️ Demo mode — statistics will reflect real data after database integration.")
+    # Show demo badge only in demo mode
+    if stats.get("status") == "demo":
+        st.caption("⚠️ Demo mode — statistics will reflect real data once the backend is running in live mode.")
 
     render_metric_row([
         {"label": "DNA Sequences Analyzed", "value": stats["sequences_analyzed"], "icon": "🧬"},

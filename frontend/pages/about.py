@@ -36,7 +36,7 @@ def render() -> None:
             st.markdown(f"**Version:** {APP_VERSION}")
         with col_b:
             st.markdown("**Project Type:** Academic / Research Prototype")
-            st.markdown("**Stage:** Foundation (Month 1)")
+            st.markdown("**Stage:** Complete — All Phases Implemented")
 
     with col2:
         st.markdown("### Technology Stack")

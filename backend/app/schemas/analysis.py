@@ -33,6 +33,7 @@ class EmbeddingInfo(BaseModel):
 class AnalyzeResponse(BaseModel):
     status: str                        # "success" | "partial" | "demo"
     sequence_id: str
+    analysis_id: Optional[str] = None  # DB analysis UUID for report retrieval
     gene_family: GeneFamilyResult
     amr: AMRResult
     similarity: SimilarityInline

@@ -83,7 +83,10 @@ def render() -> None:
         render_disclaimer()
         return
 
-    result = compare_variants(ref_record.sequence, var_record.sequence)
+    from config import APP_MODE
+    include_preds = APP_MODE == "live"
+    result = compare_variants(ref_record.sequence, var_record.sequence,
+                              include_predictions=include_preds)
 
     st.markdown("---")
     st.markdown("### Comparison Results")

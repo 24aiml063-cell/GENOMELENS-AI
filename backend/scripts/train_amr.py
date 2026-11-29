@@ -145,7 +145,7 @@ def main():
     clf = Pipeline([
         ("scaler", StandardScaler()),
         ("lr", LogisticRegression(max_iter=args.max_iter, C=1.0, solver="lbfgs",
-                                  multi_class="multinomial", n_jobs=-1)),
+                                  n_jobs=-1)),
     ])
     clf.fit(X_train, y_train)
 

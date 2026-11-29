@@ -77,13 +77,17 @@ def render() -> None:
 
     # Section 4 — Embedding status
     st.markdown("---")
-    st.markdown("### DNA Embedding")
+    st.markdown("### DNA Embedding (DNABERT-2)")
     with st.container(border=True):
         embedding_note = result.get("embedding_status", "Not available.")
-        st.warning(f"🤖 {embedding_note}")
+        if "Generated" in embedding_note or "loaded" in embedding_note.lower():
+            st.success(f"✅ {embedding_note}")
+        else:
+            st.warning(f"⚠️ {embedding_note}")
         st.caption(
-            "DNABERT-2 integration is planned for Month 2. "
-            "Embeddings will be generated and used to power all downstream classifiers."
+            "DNABERT-2 (zhihan1996/DNABERT-2-117M) generates a 768-dimensional CLS-token "
+            "embedding that powers the Gene Family classifier, AMR detector, and similarity search. "
+            "If the model is unavailable, predictions return 'NOT CONNECTED'."
         )
 
     st.markdown("---")

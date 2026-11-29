@@ -19,6 +19,7 @@ from pages import (
     sequence_analysis,
     similarity_search,
     variant_comparison,
+    explainability,
     reports,
     about,
 )
@@ -88,13 +89,14 @@ if st.session_state.get("page") != "Dashboard":
 # Page router
 # ---------------------------------------------------------------------------
 PAGE_MAP = {
-    "Dashboard":         dashboard.render,
-    "Upload & Analyze":  upload_analyze.render,
-    "Sequence Analysis": sequence_analysis.render,
-    "Similarity Search": similarity_search.render,
-    "Variant Comparison":variant_comparison.render,
-    "Reports":           reports.render,
-    "About":             about.render,
+    "Dashboard":          dashboard.render,
+    "Upload & Analyze":   upload_analyze.render,
+    "Sequence Analysis":  sequence_analysis.render,
+    "Similarity Search":  similarity_search.render,
+    "Variant Comparison": variant_comparison.render,
+    "Explainability":     explainability.render,
+    "Reports":            reports.render,
+    "About":              about.render,
 }
 
 render_fn = PAGE_MAP.get(selected_page)

@@ -109,6 +109,9 @@ def _run_analysis_with_progress(record) -> None:
 
     result = run_analysis(record)
     st.session_state["analysis_result"] = result
+    # Store analysis_id if backend returned one (for Reports page)
+    if result.get("analysis_id"):
+        st.session_state["analysis_id"] = result["analysis_id"]
 
     st.success(
         "✓ Analysis complete. Navigate to **Sequence Analysis** to view results."
