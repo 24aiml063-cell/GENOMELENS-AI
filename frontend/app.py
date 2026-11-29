@@ -1,6 +1,6 @@
 """
 GenomeLens AI — Main Streamlit application
-Run: streamlit run frontend/app.py
+Run: streamlit run app.py   (from inside frontend/)
 """
 import sys
 import os
@@ -12,8 +12,20 @@ import streamlit as st
 from config import APP_NAME, APP_SUBTITLE
 from components.ui import render_sidebar
 
-# Page imports
-from pages import (
+# ---------------------------------------------------------------------------
+# Streamlit page config — must be the VERY FIRST Streamlit call
+# ---------------------------------------------------------------------------
+st.set_page_config(
+    page_title=APP_NAME,
+    page_icon="🧬",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# ---------------------------------------------------------------------------
+# Import page modules from _pages/ (not pages/ — avoids Streamlit auto-routing)
+# ---------------------------------------------------------------------------
+from _pages import (
     dashboard,
     upload_analyze,
     sequence_analysis,
@@ -25,38 +37,15 @@ from pages import (
 )
 
 # ---------------------------------------------------------------------------
-# Streamlit page config — must be the very first Streamlit call
-# ---------------------------------------------------------------------------
-st.set_page_config(
-    page_title=APP_NAME,
-    page_icon="🧬",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-# ---------------------------------------------------------------------------
-# Minimal global CSS overrides
+# Global CSS
 # ---------------------------------------------------------------------------
 st.markdown(
     """
     <style>
-        /* Reduce top padding */
         .block-container { padding-top: 1.5rem; }
-
-        /* Card border style */
-        [data-testid="stVerticalBlockBorderWrapper"] {
-            border-radius: 10px;
-        }
-
-        /* Sidebar radio spacing */
-        [data-testid="stSidebar"] .stRadio > div {
-            gap: 4px;
-        }
-
-        /* Metric label size */
+        [data-testid="stVerticalBlockBorderWrapper"] { border-radius: 10px; }
+        [data-testid="stSidebar"] .stRadio > div { gap: 4px; }
         [data-testid="stMetricLabel"] { font-size: 0.8rem; }
-
-        /* Slightly muted captions */
         .stCaption { color: #999 !important; }
     </style>
     """,
@@ -66,22 +55,23 @@ st.markdown(
 # ---------------------------------------------------------------------------
 # Session state initialisation
 # ---------------------------------------------------------------------------
-if "fasta_record" not in st.session_state:
-    st.session_state["fasta_record"] = None
-
-if "analysis_result" not in st.session_state:
-    st.session_state["analysis_result"] = None
-
-if "page" not in st.session_state:
-    st.session_state["page"] = "Dashboard"
+defaults = {
+    "fasta_record":    None,
+    "analysis_result": None,
+    "analysis_id":     None,
+    "page":            "Dashboard",
+}
+for key, val in defaults.items():
+    if key not in st.session_state:
+        st.session_state[key] = val
 
 # ---------------------------------------------------------------------------
 # Navigation
 # ---------------------------------------------------------------------------
 selected_page = render_sidebar()
 
-# Allow programmatic navigation (e.g., dashboard CTA button)
-if st.session_state.get("page") != "Dashboard":
+# Support programmatic navigation (e.g. Dashboard CTA button)
+if st.session_state["page"] != "Dashboard":
     selected_page = st.session_state["page"]
     st.session_state["page"] = "Dashboard"   # reset after redirect
 
