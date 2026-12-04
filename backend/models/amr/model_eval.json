@@ -1,15 +1,6 @@
 {
-  "accuracy": 0.2167,
-  "n_train": 240,
-  "n_test": 60,
-  "n_classes": 6,
-  "note": "Random-data baseline \u2014 not meaningful for real genomic sequences.",
-  "classes": [
-    "Beta-lactamase",
-    "Aminoglycoside acetyltransferase",
-    "Tetracycline resistance protein",
-    "Macrolide resistance protein",
-    "Fluoroquinolone resistance protein",
-    "Non-resistant"
-  ]
+  "accuracy": 0.7125,
+  "n_train": 320,
+  "n_test": 80,
+  "n_classes": 58
 }
