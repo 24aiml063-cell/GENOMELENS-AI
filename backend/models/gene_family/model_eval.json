@@ -1,501 +1,112 @@
 {
-  "accuracy": 0.4875,
-  "n_train": 320,
-  "n_test": 80,
-  "n_classes": 80,
+  "accuracy": 0.32,
+  "n_train": 1200,
+  "n_test": 300,
+  "n_classes": 15,
+  "strategy": "broad_categories",
   "classification_report": {
-    "AB hydrolase superfamily": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
+    "Chaperone": {
+      "precision": 0.7777777777777778,
+      "recall": 0.7,
+      "f1-score": 0.7368421052631579,
+      "support": 20.0
     },
-    "Aromatic-ring hydroxylase family": {
+    "DNA binding": {
+      "precision": 0.625,
+      "recall": 0.5,
+      "f1-score": 0.5555555555555556,
+      "support": 20.0
+    },
+    "Hydrolase": {
+      "precision": 0.13793103448275862,
+      "recall": 0.2,
+      "f1-score": 0.16326530612244897,
+      "support": 20.0
+    },
+    "Immune": {
+      "precision": 0.5294117647058824,
+      "recall": 0.45,
+      "f1-score": 0.4864864864864865,
+      "support": 20.0
+    },
+    "Kinase": {
+      "precision": 0.2727272727272727,
+      "recall": 0.3,
+      "f1-score": 0.2857142857142857,
+      "support": 20.0
+    },
+    "Ligase": {
+      "precision": 0.11764705882352941,
+      "recall": 0.1,
+      "f1-score": 0.10810810810810811,
+      "support": 20.0
+    },
+    "Lyase": {
+      "precision": 0.08333333333333333,
+      "recall": 0.1,
+      "f1-score": 0.09090909090909091,
+      "support": 20.0
+    },
+    "Other": {
       "precision": 0.0,
       "recall": 0.0,
       "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Arylamine N-acetyltransferase family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Aspartokinase family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Bacterial CoaD family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Bacterial PQQ dehydrogenase family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Bacterial ribosomal protein bL32 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Bacterial ribosomal protein bL9 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Bacterial ribosomal protein bS20 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Bacterial secretin family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "CFA/CMAS family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "ChdC family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Class-II fumarase/aspartase family": {
-      "precision": 0.3333333333333333,
-      "recall": 1.0,
-      "f1-score": 0.5,
-      "support": 1.0
-    },
-    "Cyclin family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Cytochrome P450 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "DEAD box helicase family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "DNA polymerase type-X family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Eukaryotic initiation factor 4E family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Eukaryotic ribosomal protein eL24 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Eukaryotic ribosomal protein eL30 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Eukaryotic ribosomal protein eL37 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Eukaryotic ribosomal protein eS1 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Eukaryotic ribosomal protein eS12 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Eukaryotic/archaeal RNase P protein component 4 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Extradiol ring-cleavage dioxygenase family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "FKBP-type PPIase family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Ferredoxin--NADP reductase type 1 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Ferredoxin--NADP reductase type 2 family": {
-      "precision": 0.25,
-      "recall": 1.0,
-      "f1-score": 0.4,
-      "support": 1.0
-    },
-    "Fimbrial protein family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "G protein-coupled receptor 2 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "GST superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Globin family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Glu/Leu/Phe/Val dehydrogenases family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Glycosyl hydrolase 8 (cellulase D) family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Glycosyltransferase group 1 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "HAD-like hydrolase superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Histone H2B family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "IMPDH/GMPR family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "IPP transferase family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Immunoglobulin superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Importin alpha family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Influenza viruses PB2 family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Light-harvesting chlorophyll a/b-binding (LHC) protein famil": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Long (4 C-C) scorpion toxin superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "LpxH family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "MOB1/phocein family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Metallothionein superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Methylenetetrahydrofolate reductase family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Methyltransferase superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "NFYB/HAP3 subunit family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "NPY family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "NmrA-type oxidoreductase family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Nucleotide pyrophosphatase/phosphodiesterase family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "PBP/GOBP family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Peptidase C13 family": {
-      "precision": 0.3333333333333333,
-      "recall": 1.0,
-      "f1-score": 0.5,
-      "support": 1.0
-    },
-    "Peptidase S1 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Peroxiredoxin family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Phytochrome family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Polyomaviruses coat protein VP1 family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "RNase PH family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Rieske iron-sulfur protein family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "SLC26A/SulP transporter (TC 2.A.53) family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Shikimate dehydrogenase family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Short scorpion toxin superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Small GTPase superfamily": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Small heat shock protein (HSP20) family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Succinate dehydrogenase/fumarate reductase iron-sulfur prote": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Sulfotransferase 1 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Triosephosphate isomerase family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Troponin C family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Tubulin family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "UMP kinase family": {
-      "precision": 0.5,
-      "recall": 1.0,
-      "f1-score": 0.6666666666666666,
-      "support": 1.0
-    },
-    "Universal ribosomal protein uL11 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Universal ribosomal protein uL22 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Universal ribosomal protein uS10 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Universal ribosomal protein uS11 family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "Universal ribosomal protein uS5 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Venom metalloproteinase (M12B) family": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 1.0
-    },
-    "WXG100 family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "Xylose isomerase family": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
-      "support": 1.0
-    },
-    "accuracy": 0.4875,
+      "support": 20.0
+    },
+    "Oxidoreductase": {
+      "precision": 0.2608695652173913,
+      "recall": 0.3,
+      "f1-score": 0.27906976744186046,
+      "support": 20.0
+    },
+    "Protease": {
+      "precision": 0.1111111111111111,
+      "recall": 0.1,
+      "f1-score": 0.10526315789473684,
+      "support": 20.0
+    },
+    "RNA binding": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6,
+      "f1-score": 0.631578947368421,
+      "support": 20.0
+    },
+    "Receptor": {
+      "precision": 0.32,
+      "recall": 0.4,
+      "f1-score": 0.35555555555555557,
+      "support": 20.0
+    },
+    "Structural": {
+      "precision": 0.47368421052631576,
+      "recall": 0.45,
+      "f1-score": 0.46153846153846156,
+      "support": 20.0
+    },
+    "Transferase": {
+      "precision": 0.16666666666666666,
+      "recall": 0.1,
+      "f1-score": 0.125,
+      "support": 20.0
+    },
+    "Transporter": {
+      "precision": 0.45454545454545453,
+      "recall": 0.5,
+      "f1-score": 0.47619047619047616,
+      "support": 20.0
+    },
+    "accuracy": 0.32,
     "macro avg": {
-      "precision": 0.3927083333333333,
-      "recall": 0.4875,
-      "f1-score": 0.4216666666666667,
-      "support": 80.0
+      "precision": 0.3331581277722773,
+      "recall": 0.32,
+      "f1-score": 0.32407182027657633,
+      "support": 300.0
     },
     "weighted avg": {
-      "precision": 0.3927083333333333,
-      "recall": 0.4875,
-      "f1-score": 0.4216666666666667,
-      "support": 80.0
+      "precision": 0.3331581277722774,
+      "recall": 0.32,
+      "f1-score": 0.3240718202765764,
+      "support": 300.0
     }
   }
 }
